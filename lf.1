@@ -1337,9 +1337,10 @@ Otherwise, use the value of the environment variable EDITOR.
 If neither variable is set, this is set to \f[CR]vi\f[R] on Unix,
 \f[CR]notepad\f[R] in Windows.
 .SS PAGER
-If this variable is set in the environment, use the same value.
-Otherwise, this is set to \f[CR]less\f[R] on Unix, \f[CR]more\f[R] in
-Windows.
+If LF_PAGER is set in the environment, use its value.
+Otherwise, use the value of the environment variable PAGER.
+If neither variable is set, this is set to \f[CR]less\f[R] on Unix,
+\f[CR]more\f[R] in Windows.
 .SS SHELL
 If this variable is set in the environment, use the same value.
 Otherwise, this is set to \f[CR]sh\f[R] on Unix, \f[CR]cmd\f[R] in
