@@ -1409,7 +1409,15 @@ func (ui *ui) readNormalEvent(ev tcell.Event, nav *nav) expr {
 
 		binds, exact := findBinds(keys, ui.keyAcc)
 		if len(binds) == 0 {
-			ui.echoerrf("unknown mapping: %s", ui.keyAcc)
+			msg := fmt.Sprintf("unknown mapping: %s", ui.keyAcc)
+			if ui.keyAcc == "<esc>" || ui.keyAcc == "<c-c>" {
+				if e, ok := keys["q"].(*callExpr); ok && e.name == "quit" {
+					msg = "To exit, press the 'q' key."
+				} else if e, ok := keys[":"].(*callExpr); ok && e.name == "read" {
+					msg = "To exit, type :quit and press enter."
+				}
+			}
+			ui.echoerr(msg)
 			ui.keyAcc = ""
 			ui.keyCount = ""
 			ui.menu = ""
