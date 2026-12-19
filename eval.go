@@ -805,6 +805,21 @@ func normal(app *app) {
 	app.ui.cmdPrefix = ""
 }
 
+// switchCmdPrefix opens a command-line prompt with the given prefix.
+// When switching between the command and shell prompts (`:`, `$`, `%`, `!`,
+// `&`), the typed text and cursor position are kept; otherwise the command
+// line is reset as in `normal`.
+func switchCmdPrefix(app *app, prefix string) {
+	if slices.Contains([]string{":", "$", "%", "!", "&"}, app.ui.cmdPrefix) {
+		exitCompMenu(app)
+		app.cmdHistoryInd = 0
+		app.cmdHistoryInput = nil
+	} else {
+		normal(app)
+	}
+	app.ui.cmdPrefix = prefix
+}
+
 func insert(app *app, arg string) {
 	switch {
 	case gOpts.incsearch && (app.ui.cmdPrefix == "/" || app.ui.cmdPrefix == "?"):
@@ -1363,32 +1378,27 @@ func (e *callExpr) eval(app *app, _ []string) {
 		if app.ui.cmdPrefix == ">" {
 			return
 		}
-		normal(app)
-		app.ui.cmdPrefix = ":"
+		switchCmdPrefix(app, ":")
 	case "shell":
 		if app.ui.cmdPrefix == ">" {
 			return
 		}
-		normal(app)
-		app.ui.cmdPrefix = "$"
+		switchCmdPrefix(app, "$")
 	case "shell-pipe":
 		if app.ui.cmdPrefix == ">" {
 			return
 		}
-		normal(app)
-		app.ui.cmdPrefix = "%"
+		switchCmdPrefix(app, "%")
 	case "shell-wait":
 		if app.ui.cmdPrefix == ">" {
 			return
 		}
-		normal(app)
-		app.ui.cmdPrefix = "!"
+		switchCmdPrefix(app, "!")
 	case "shell-async":
 		if app.ui.cmdPrefix == ">" {
 			return
 		}
-		normal(app)
-		app.ui.cmdPrefix = "&"
+		switchCmdPrefix(app, "&")
 	case "find":
 		if app.ui.cmdPrefix == ">" {
 			return
