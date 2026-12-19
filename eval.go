@@ -1940,7 +1940,8 @@ func (e *callExpr) eval(app *app, _ []string) {
 					normal(app)
 				} else {
 					exitCompMenu(app)
-					app.ui.cmdAccLeft = ""
+					app.ui.cmdPrefix = (*app.cmdHistoryInput)[:1]
+					app.ui.cmdAccLeft = (*app.cmdHistoryInput)[1:]
 					app.cmdHistoryInd = 0
 				}
 				break
